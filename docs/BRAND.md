@@ -286,10 +286,49 @@ an issue.** Do not add a build step to solve it. Do not fetch at runtime to
 solve it. A system stack site that loads is better than a bespoke site that
 compromises the two locked decisions in LOCK.md items 4 and 7.
 
-**Not yet defined:** the type scale, line heights, and heading sizes. These
-were not supplied at bootstrap and were deliberately not invented here. They
-get set in PR #2 alongside the first CSS, and once set they belong in this
-file.
+### The type scale
+
+Set in PR #2 and implemented in `assets/css/site.css`. Sizes and line heights
+are a flat scale that components reference directly, which is the flat half of
+the decision recorded in CHANGELOG.md (the three tier rule governs colour, not
+these). No token value changed when this was set, so the contrast table above
+and its verification date are untouched.
+
+**Font stacks.** Two separate tokens, currently holding the same system stack,
+so that the later font unit swaps two values rather than editing selectors. The
+real faces (Poppins and Nunito) arrive with measured metric overrides.
+
+```css
+--font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+--font-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+```
+
+**Sizes.** Expressed in `rem`, never `px`. The two heading extremes use
+`clamp()` so they scale with the viewport without a media query.
+
+```css
+--text-sm:   0.875rem;
+--text-base: 1.0625rem;
+--text-lg:   1.1875rem;
+--text-h4:   1.125rem;
+--text-h3:   1.375rem;
+--text-h2:   clamp(1.5rem, 1.15rem + 1.4vw, 1.875rem);
+--text-h1:   clamp(2rem, 1.4rem + 2.6vw, 2.75rem);
+```
+
+**Line heights.**
+
+```css
+--leading-tight:   1.15;
+--leading-heading: 1.25;
+--leading-body:    1.6;
+```
+
+Applied: `--leading-tight` on `h1`, `--leading-heading` on `h2` through `h4`,
+and `--leading-body` on body copy. Every heading size is set through a token,
+so no literal size appears in a selector.
 
 ---
 
