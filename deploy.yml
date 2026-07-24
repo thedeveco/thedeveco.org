@@ -1,0 +1,96 @@
+name: deploy
+
+# Deploy is gated on merge to main. There is no deploy from a pull request and
+# no deploy from a fork. See docs/LAUNCH-CHECKLIST.md and the repository
+# security rules in CLAUDE.md.
+#
+# This workflow never uses pull_request_target. That trigger runs with the base
+# repository's token and secrets while checking out attacker controlled code
+# from the fork, which is the single most common way a public repository gets
+# compromised through Actions. See CLAUDE.md, "Do not touch".
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Read only by default. The deploy job elevates its own permissions to the
+# minimum the Pages deployment needs, and nothing else in this file can.
+permissions:
+  contents: read
+
+# One deployment at a time. cancel-in-progress is false on purpose: cancelling
+# a Pages deployment mid flight can leave the site in a partial state.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # PR #1 ships documentation only. There is no index.html until PR #2 lands.
+  # This guard keeps the repository safe to enable Pages on at any time: before
+  # the site exists, the deploy is skipped loudly rather than publishing a
+  # directory of raw Markdown at thedeveco.org.
+  #
+  # Delete this job and the `needs`/`if` lines on `deploy` once the site has
+  # shipped and the guard is no longer earning its place.
+  guard:
+    name: check for a site to deploy
+    runs-on: ubuntu-latest
+    outputs:
+      has_site: ${{ steps.check.outputs.has_site }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Look for index.html at the repository root
+        id: check
+        run: |
+          if [ -f index.html ]; then
+            echo "has_site=true" >> "$GITHUB_OUTPUT"
+            echo "Found index.html. Proceeding to deploy."
+          else
+            echo "has_site=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No index.html at the repository root, so there is no site to publish yet. This is expected until PR #2 ships. Skipping deploy."
+          fi
+
+  deploy:
+    name: publish to GitHub Pages
+    needs: guard
+    if: needs.guard.outputs.has_site == 'true'
+    runs-on: ubuntu-latest
+
+    # Elevated only here, and only to what a Pages deployment requires.
+    # id-token: write is what lets deploy-pages exchange an OIDC token for the
+    # deployment. contents stays read. No other scope is granted.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # No build step. The repository root is the site. This is a deliberate,
+      # locked stack decision, recorded in LOCK.md item 7 along with the
+      # trigger that would revisit it. Do not add a build step here.
+      - name: Upload the site as a Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

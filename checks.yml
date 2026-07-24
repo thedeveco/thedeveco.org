@@ -1,0 +1,107 @@
+name: checks
+
+# Runs on every pull request, including pull requests from forks.
+#
+# This workflow uses `pull_request`, never `pull_request_target`. Under
+# `pull_request` a fork's job runs with a read only token and no access to
+# repository secrets, which is exactly what we want when the code being checked
+# out came from a stranger. Changing this trigger is forbidden. See CLAUDE.md,
+# "Do not touch".
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  conventions:
+    name: conventions and locked decisions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The exact check from the bootstrap seed prompt. Three grep
+      # formulations were tested during bootstrap and all three could report
+      # success while matching nothing, because they exit non zero on a non
+      # UTF-8 locale and a non zero exit reads as "clean". This version is
+      # locale, shell, and grep independent. Do not replace it with a grep.
+      - name: No em dashes or en dashes anywhere
+        run: |
+          result=$(python3 -c "
+          import pathlib
+          hits=[f'{p}:{i}' for p in pathlib.Path('.').rglob('*') if p.is_file() and '.git' not in p.parts
+                for i,l in enumerate(p.read_text(errors='ignore').splitlines(),1) if '\u2014' in l or '\u2013' in l]
+          print('\n'.join(hits) if hits else 'clean')")
+          echo "$result"
+          if [ "$result" != "clean" ]; then
+            echo "::error::Em dash or en dash found. Use commas, periods, or parentheses. See CLAUDE.md, section on conventions."
+            exit 1
+          fi
+
+      # Directory URLs only. Every HTML file must be an index.html inside its
+      # own directory, so that /mission/index.html serves at /mission/. A file
+      # named mission.html serves at /mission.html and changes every URL on the
+      # site the day a static site generator arrives. URLs are the one thing
+      # that cannot be cheaply undone. See LOCK.md item 1.
+      - name: Directory URLs only
+        run: |
+          bad=$(find . -path ./.git -prune -o -name '*.html' -print \
+                | grep -v -e '/index\.html$' -e '^\./index\.html$' -e '^\./404\.html$' || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::Every HTML file must be named index.html inside its own directory. The only exceptions are ./index.html and ./404.html. See LOCK.md item 1."
+            exit 1
+          fi
+          echo "clean"
+
+      # The stack is plain HTML and CSS with no build step, no dependencies,
+      # and no package manager. That is a locked decision with a written
+      # migration trigger, not an accident of the current size. Adding a
+      # manifest here is a stack change and belongs in LOCK.md and CHANGELOG
+      # before it belongs in the tree. See LOCK.md item 7.
+      - name: No build step and no dependency manifests
+        run: |
+          bad=$(find . -path ./.git -prune -o \
+                \( -name 'package.json' -o -name 'package-lock.json' \
+                -o -name 'yarn.lock' -o -name 'pnpm-lock.yaml' \
+                -o -name 'requirements.txt' -o -name 'Gemfile' \
+                -o -name 'astro.config.*' -o -name 'vite.config.*' \
+                -o -name '.eleventy.js' \) -print || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::This project has no build step and no dependencies. Adding one is a stack decision. Record it in LOCK.md and CHANGELOG.md first. See LOCK.md item 7."
+            exit 1
+          fi
+          echo "clean"
+
+      # A single colour focus ring fails on this palette. The two tone ring is
+      # the fix and it is mandatory. Suppressing the outline removes the only
+      # thing a keyboard user has to locate themselves on the page.
+      - name: Never outline none
+        run: |
+          bad=$(grep -rn --include='*.css' --include='*.html' -e 'outline:[[:space:]]*none' -e 'outline:[[:space:]]*0' . || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::Never set outline: none or outline: 0. Use the two tone focus ring in docs/BRAND.md. See LOCK.md item 6."
+            exit 1
+          fi
+          echo "clean"
+
+      # No third party embeds, anywhere, links only. One embed sets cookies and
+      # drags a consent banner, a cookie policy, and a processor register onto
+      # a site that currently needs none. See LOCK.md item 4.
+      - name: No third party embeds
+        run: |
+          bad=$(grep -rn --include='*.html' -e '<iframe' -e '<script[^>]*src="http' -e '<embed' -e '<object' . || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::No third party embeds. Links only. See LOCK.md item 4 and docs/LEGAL-PLAYBOOK.md."
+            exit 1
+          fi
+          echo "clean"
