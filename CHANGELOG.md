@@ -16,6 +16,16 @@ it and raise the decision on its own.
 
 ### Added
 
+- **2026-07-23, the mission and contact pages.** `/mission/` and `/contact/`
+  ship as directory URLs, each an `index.html` in its own directory, reusing
+  the page shell from the previous unit without modifying it. Two of the four
+  inner navigation links now resolve. `/initiatives/` and `/ecosystem/` still
+  return 404 and ship next. One stylesheet rule was added, `.action-link`,
+  giving a standalone content link a 24 CSS pixel minimum hit area through
+  `inline-block` and vertical padding drawn from the flat spacing scale. No
+  token value changed and no locked decision moved. Zero third party requests,
+  zero JavaScript, zero cookies.
+
 - **2026-07-23, the site shell, the stylesheet, and the home page.** The first
   site code. A shared page shell renders on the home page and a custom 404, over
   a single stylesheet carrying the full three tier token set and the newly
@@ -51,6 +61,16 @@ it and raise the decision on its own.
   - `.gitignore`.
 
 ### Decisions recorded
+
+- **The contact route is the public repository, not an email address.**
+  `/contact/` directs correspondence to issues on
+  `github.com/thedeveco/thedeveco.org` rather than to an email address. The
+  foundation is not an entity, so it has no inbox that belongs to it, and a
+  personal or consulting email presented as the foundation's contact route
+  would imply that correspondence to the foundation reaches a party that is not
+  the foundation, which is the same ownership ambiguity the `operator` field
+  exists to prevent. Issues are public, monitored, and belong to no ambiguous
+  party. An email address may be added later, additively.
 
 - **Three tier rule scoped to colour.** Radius, spacing, measure, and type are a
   flat scale that components reference directly, which is why
