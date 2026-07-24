@@ -290,6 +290,15 @@ main .wrap > h2 {
   font-weight: 700;
 }
 
+/* A link presented on its own line, rather than inline in a sentence, is not
+   exempt from the 24px target size the way an inline link is. inline-block
+   plus vertical padding keeps its hit area at least 24 CSS pixels tall. See
+   docs/ACCESSIBILITY.md, 2.5.8 Target Size. */
+.action-link {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
+
 /* Footer
    ------------------------------------------------------------------------ */
 
