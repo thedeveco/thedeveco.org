@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- frame-ancestors is omitted here because it is ignored when a Content Security Policy is delivered by a meta tag, so clickjacking protection is unavailable this way. See LOCK.md item 8. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Accessibility statement, devEco Foundation</title>
+<meta name="description" content="The accessibility target for devEco Foundation's website, what has been tested so far, and how to report something that does not work.">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">devEco Foundation</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/mission/">Mission</a></li>
+        <li><a href="/initiatives/">Initiatives</a></li>
+        <li><a href="/ecosystem/">Ecosystem</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- COUNSEL-REVIEW: pending as of 2026-07-23. Claim: this entire accessibility statement is a legal assertion about the site's conformance status, pending review. -->
+  <div class="wrap">
+    <h1>Accessibility statement</h1>
+    <p class="lead">This site targets WCAG 2.2, level AA.</p>
+
+    <h2>Current status</h2>
+    <p>Conformance has not been verified yet. The site is still being built, and the full testing pass has not been run: automated audits on every page, a screen reader pass on one desktop and one mobile platform, and a check that the focus indicator survives forced colors mode. This statement will be updated with a verified status, naming anything that does not conform, before the site is announced. It will not claim a conformance that has not been tested.</p>
+
+    <h2>What has been done so far</h2>
+    <p>Every page has been checked with a keyboard alone, at 320px width, and at 400% zoom. The colour contrast values used across the site were calculated rather than assumed. The focus indicator uses two rings rather than one, because no single colour clears the contrast floor against every surface used here.</p>
+
+    <h2>Reporting a problem</h2>
+    <p>If any part of this site is not usable for you, that is a defect rather than an inconvenience.</p>
+    <p><a class="action-link" href="https://github.com/thedeveco/thedeveco.org/issues">Open an issue on the thedeveco.org repository</a></p>
+    <p>It is worth reporting even if you are not certain it is a bug, and particularly if something fails with a keyboard, with a screen reader, or at high zoom.</p>
+
+    <h2>Last reviewed</h2>
+    <p>2026-07-23.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/mission/">Mission</a></li>
+        <li><a href="/initiatives/">Initiatives</a></li>
+        <li><a href="/ecosystem/">Ecosystem</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <!-- COUNSEL-REVIEW: pending as of 2026-07-23. Claim: devEco Foundation is not yet a legal entity. -->
+    <p>devEco Foundation is being formed. It is not yet a legal entity.</p>
+    <p class="licence">Content is licensed under CC BY 4.0. Code is licensed under MIT. Copyright 2026 Robert Wolff and the thedeveco.org contributors.</p>
+  </div>
+</footer>
+</body>
+</html>

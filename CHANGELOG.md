@@ -16,6 +16,19 @@ it and raise the decision on its own.
 
 ### Added
 
+- **2026-07-23, the privacy notice and the accessibility statement.**
+  `/privacy/` and `/accessibility/` ship as directory URLs, each an
+  `index.html` in its own directory, reusing the page shell without modifying
+  it. The footer navigation grew from four links to six on every page, adding
+  Privacy and Accessibility after Ecosystem, and Contact stays first as the
+  WCAG 3.2.6 help mechanism. The accessibility statement ships without a
+  conformance claim, stating the target and what has actually been tested so
+  far, because the pre launch testing pass has not been run. No stylesheet rule
+  was added: the existing `.footer-nav` and `.action-link` rules already carry
+  six links and a standalone link at the 24 CSS pixel target size. No token
+  value changed and no locked decision moved. Zero third party requests, zero
+  JavaScript, zero cookies.
+
 - **2026-07-23, the mission and contact pages.** `/mission/` and `/contact/`
   ship as directory URLs, each an `index.html` in its own directory, reusing
   the page shell from the previous unit without modifying it. Two of the four
@@ -61,6 +74,31 @@ it and raise the decision on its own.
   - `.gitignore`.
 
 ### Decisions recorded
+
+- **The policy pack ships at two real URLs.** `/privacy/` and `/accessibility/`
+  ship as directory URLs rather than as anchored sections on `/contact/`.
+  `docs/LEGAL-PLAYBOOK.md` rule 4 requires both documents at launch and
+  `LOCK.md` item 1 contained no URL for either, which is a gap in the lock
+  rather than a reason to bury a privacy notice behind a fragment. Chosen over
+  anchored sections because URLs are the one artefact in this project that is
+  expensive to change later. The `LOCK.md` item 1 edit, and the consequent
+  raise of the decision D1 page trigger from seven to nine, are deferred to a
+  dedicated docs pull request so that no locked decision moves inside feature
+  work.
+
+- **One counsel review marker per policy page**, scoping the whole page, rather
+  than one per sentence as `docs/LEGAL-PLAYBOOK.md` rule 6 describes. A privacy
+  notice is a legal assertion end to end, and marking every sentence would
+  produce a page of markers, which defeats the purpose of the marker list: a
+  list counsel can work through in one pass. The per claim markers elsewhere on
+  the site are unchanged.
+
+- **The accessibility statement ships without a conformance claim**, because
+  the pre launch testing pass in `docs/ACCESSIBILITY.md` has not been run. The
+  statement records the target and what has actually been tested so far, and it
+  is updated with a verified status, naming anything that does not conform, in
+  the launch pass unit. Publishing an untested conformance claim is the one
+  thing that document explicitly forbids.
 
 - **The contact route is the public repository, not an email address.**
   `/contact/` directs correspondence to issues on
