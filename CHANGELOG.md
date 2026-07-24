@@ -16,6 +16,16 @@ it and raise the decision on its own.
 
 ### Added
 
+- **2026-07-23, the site shell, the stylesheet, and the home page.** The first
+  site code. A shared page shell renders on the home page and a custom 404, over
+  a single stylesheet carrying the full three tier token set and the newly
+  defined type scale. Four files carry the change: `index.html`, `404.html`, and
+  `assets/css/site.css` are new, and `docs/BRAND.md` gains the type scale. Plain
+  HTML and CSS, no build step, no JavaScript, and no third party requests. The
+  site uses a system font stack at launch, with no `@font-face` and no font
+  files. Poppins and Nunito arrive in a later unit with measured metric
+  overrides.
+
 - **2026-07-23, bootstrap.** Repository bootstrapped for devEco Foundation.
   Documentation, configuration, licensing, and the contributor pack. No site
   code, no HTML, and no CSS: the site ships separately.
@@ -41,6 +51,27 @@ it and raise the decision on its own.
   - `.gitignore`.
 
 ### Decisions recorded
+
+- **Three tier rule scoped to colour.** Radius, spacing, measure, and type are a
+  flat scale that components reference directly, which is why
+  `--card-radius: var(--radius)` is correct rather than a tier violation.
+  Recorded because `docs/BRAND.md` and the bootstrap changelog entry both
+  claimed every tier 3 token aliases a tier 2 token, which was not true of
+  `--card-radius`, `--button-radius`, and `--tag-radius`. The `LOCK.md` item 3
+  text edit ships in a later pull request.
+
+- **Type scale defined.** Set in `docs/BRAND.md` and implemented in
+  `assets/css/site.css`. No token value changed, so the contrast table and its
+  verification date are untouched.
+
+- **`404.html` ships.** An error document, not a page in the URL map, so it does
+  not count toward the D1 seven page trigger. Already exempted by
+  `.github/workflows/checks.yml`.
+
+- **No `CNAME` file.** With a GitHub Actions publishing source, GitHub ignores a
+  committed `CNAME` and the custom domain is set in repository settings.
+  `docs/LAUNCH-CHECKLIST.md` currently states otherwise and is corrected in a
+  later pull request.
 
 - **Tier 3 component tokens defined.** The bootstrap source supplied tier 1
   primitives and tier 2 semantic tokens but not tier 3, while also requiring
