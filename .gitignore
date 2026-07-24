@@ -1,0 +1,52 @@
+# thedeveco.org
+#
+# This repo has no build step, no package manager, and no dependencies.
+# If a future change makes any of these entries load bearing, that change is
+# a stack decision and belongs in LOCK.md before it belongs here.
+
+# Operating system cruft
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor and IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+
+# Logs and temporary output
+*.log
+npm-debug.log*
+yarn-error.log*
+.cache/
+tmp/
+.tmp/
+
+# Environment and secrets. Nothing in this repo should need these.
+# If one appears, treat it as a mistake and not as configuration.
+.env
+.env.*
+*.pem
+*.key
+
+# Tooling that may be run locally but must never be committed.
+# There is no package manager in this project. See LOCK.md, item 7.
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.venv/
+__pycache__/
+
+# Local scratch. Use this prefix for anything you do not intend to commit.
+scratch-*
+_scratch/

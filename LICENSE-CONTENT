@@ -1,0 +1,72 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Robert Wolff and the thedeveco.org contributors
+
+WHAT THIS COVERS
+
+This license applies to the content of this repository, meaning the words,
+copy, prose, documentation, and any images or media committed here. It does
+not apply to the code. Code in this repository is licensed under the MIT
+License, in the file named LICENSE.
+
+Where a file could reasonably be read as either, the split is:
+
+  Content, CC BY 4.0
+    All Markdown files, including README.md, ROADMAP.md, CHANGELOG.md,
+    CLAUDE.md, RAMPUP.md, HANDOFF.md, LOCK.md, CONTRIBUTING.md, everything
+    under docs/, everything under prompts/, and all page copy shipped in
+    HTML.
+
+  Code, MIT
+    All CSS, all JavaScript (of which there is currently none), all HTML
+    structure and markup, everything under .github/, and any build or
+    tooling configuration.
+
+Third party assets, such as web fonts, carry their own licenses. Those
+licenses govern those files and are recorded alongside them.
+
+THE GRANT, IN PLAIN LANGUAGE
+
+You are free to share the content (copy and redistribute it in any medium or
+format) and to adapt it (remix, transform, and build upon it) for any purpose,
+including commercially. These freedoms cannot be revoked as long as you follow
+the license terms.
+
+In exchange, you must:
+
+  Attribute. Give appropriate credit, provide a link to this license, and
+  indicate if changes were made. You may do so in any reasonable manner, but
+  not in any way that suggests the licensor endorses you or your use.
+
+  Add no further restrictions. You may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license
+  permits.
+
+HOW TO ATTRIBUTE
+
+A suitable attribution line:
+
+  "thedeveco.org" by the thedeveco.org contributors, licensed under CC BY 4.0.
+  Source: https://github.com/thedeveco/thedeveco.org
+
+THE FULL LEGAL CODE
+
+The summary above is a convenience, not a substitute. The legally operative
+document is the full Creative Commons Attribution 4.0 International Public
+License, published at:
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+That text is incorporated here by reference and controls in the event of any
+conflict with the summary above. This file links to the canonical text rather
+than reproducing it, so that it cannot drift from the version Creative Commons
+publishes.
+
+A NOTE ON THE COPYRIGHT HOLDER
+
+devEco Foundation does not legally exist yet. It cannot hold copyright, so it
+is not named as the holder above. When the entity is formed, reassigning
+copyright is an explicit task. It is tracked in ROADMAP.md under "Open
+questions", item 1. Do not change the holder line until that happens.
+
+Nothing in this file is legal advice.
